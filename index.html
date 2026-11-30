@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Programs</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:20px auto;padding:0 12px;background:#fff;color:#111}
+h1{font-size:18px;margin:0 0 14px}
+#g{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+button{font:inherit;padding:6px 2px;border:1px solid #888;background:#fff;color:#111;cursor:pointer;overflow:hidden}
+#g button i{display:block;font-style:normal;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.on{background:#111;color:#fff}
+#q{margin:16px 0 6px;font-weight:600}
+pre{margin:0;padding:10px;border:1px solid #888;overflow-x:auto;font-size:13px;line-height:1.4}
+#c{margin-top:8px;display:none}
+#h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#h h1{margin:0}
+#t{padding:4px 12px;font-size:16px;line-height:1}
+html[data-theme=dark] body{background:#111;color:#eee}
+html[data-theme=dark] button{background:#111;color:#eee}
+html[data-theme=dark] button.on{background:#eee;color:#111}
+</style>
+</head>
+<body>
+<div id="h"><h1>C Programs</h1><button id="t" title="Theme"></button></div>
+<div id="g"></div>
+<div id="q"></div>
+<pre id="p" hidden></pre>
+<button id="c">Copy</button>
+<script>
+var D=[
+["Check whether a number is positive or not.",String.raw`#include <stdio.h>
+int main()
+{
+  int n;
+  scanf("%d", &n);
+  if (n > 0)
+    printf("Positive\n");
+  else
+    printf("Not positive\n");
+  return 0;
+}`],
+["Find the largest of three numbers.",String.raw`#include <stdio.h>
+int main()
+{
+  int a, b, c, m;
+  scanf("%d %d %d", &a, &b, &c);
+  if (a >= b && a >= c)
+    m = a;
+  else if (b >= a && b >= c)
+    m = b;
+  else
+    m = c;
+  printf("Largest = %d\n", m);
+  return 0;
+}`],
+["Check whether a triangle is possible; if yes, find its type.",String.raw`#include <stdio.h>
+int main()
+{
+  int a, b, c;
+  scanf("%d %d %d", &a, &b, &c);
+  if (a > 0 && b > 0 && c > 0 && a + b > c && b + c > a && a + c > b)
+  {
+    if (a == b && b == c)
+      printf("Equilateral\n");
+    else if (a == b || b == c || a == c)
+      printf("Isosceles\n");
+    else
+      printf("Scalene\n");
+  }
+  else
+    printf("This Triangle is NOT possible\n");
+  return 0;
+}`],
+["Check whether a character is lower case, upper case, numeric or symbol.",String.raw`#include <stdio.h>
+int main()
+{
+  char c;
+  scanf(" %c", &c);
+  if (c >= 'a' && c <= 'z')
+    printf("Lower case\n");
+  else if (c >= 'A' && c <= 'Z')
+    printf("Upper case\n");
+  else if (c >= '0' && c <= '9')
+    printf("Numeric\n");
+  else
+    printf("Symbol\n");
+  return 0;
+}`],
+["Arithmetic calculator using switch-case (+, -, *, /, %).",String.raw`#include <stdio.h>
+int main()
+{
+  char o;
+  float a, b;
+  scanf(" %c", &o);
+  scanf("%f %f", &a, &b);
+  switch (o)
+  {
+    case '+':
+      printf("%.2f\n", a + b);
+      break;
+    case '-':
+      printf("%.2f\n", a - b);
+      break;
+    case '*':
+      printf("%.2f\n", a * b);
+      break;
+    case '/':
+      if (b == 0)
+        printf("Error: Division by zero\n");
+      else
+        printf("%.2f\n", a / b);
+      break;
+    case '%':
+      if ((int)b == 0)
+        printf("Error: Division by zero\n");
+      else
+        printf("%d\n", (int)a % (int)b);
+      break;
+    default:
+      printf("Invalid operator\n");
+  }
+  return 0;
+}`],
+["Print the Fibonacci series up to n terms using for loop.",String.raw`#include <stdio.h>
+int main()
+{
+  int n, i, a = 0, b = 1, c;
+  scanf("%d", &n);
+  for (i = 1; i <= n; i++)
+  {
+    printf("%d ", a);
+    c = a + b;
+    a = b;
+    b = c;
+  }
+  return 0;
+}`],
+["Display the pattern: 1 / 1 2 / 1 2 3 / 1 2 3 4 / 1 2 3 4 5",String.raw`#include <stdio.h>
+int main()
+{
+  int i, j;
+  for (i = 1; i <= 5; i++)
+  {
+    for (j = 1; j <= i; j++)
+      printf("%d ", j);
+    printf("\n");
+  }
+  return 0;
+}`],
+["Check whether a number is an Armstrong number (use while loop).",String.raw`#include <stdio.h>
+int main()
+{
+  int n, t, r, d = 0, i, p, s = 0;
+  scanf("%d", &n);
+  t = n;
+  while (t > 0)
+  {
+    d++;
+    t = t / 10;
+  }
+  t = n;
+  while (t > 0)
+  {
+    r = t % 10;
+    p = 1;
+    i = 1;
+    while (i <= d)
+    {
+      p = p * r;
+      i++;
+    }
+    s = s + p;
+    t = t / 10;
+  }
+  if (s == n)
+    printf("Armstrong\n");
+  else
+    printf("Not Armstrong\n");
+  return 0;
+}`],
+["Find the reverse of a number using while loop.",String.raw`#include <stdio.h>
+int main()
+{
+  int n, r, s = 0;
+  scanf("%d", &n);
+  while (n != 0)
+  {
+    r = n % 10;
+    s = s * 10 + r;
+    n = n / 10;
+  }
+  printf("Reverse = %d\n", s);
+  return 0;
+}`],
+["Find nCr using a function. nCr = n! / (r! * (n-r)!)",String.raw`#include <stdio.h>
+long fact(int n)
+{
+  long f = 1;
+  int i;
+  for (i = 1; i <= n; i++)
+    f = f * i;
+  return f;
+}
+int main()
+{
+  int n, r;
+  scanf("%d %d", &n, &r);
+  if (r > n)
+    printf("Invalid input\n");
+  else
+    printf("nCr = %ld\n", fact(n) / (fact(r) * fact(n - r)));
+  return 0;
+}`],
+["Recursive function to find the factorial of a number N.",String.raw`#include <stdio.h>
+long fact(int n)
+{
+  if (n == 0 || n == 1)
+    return 1;
+  else
+    return n * fact(n - 1);
+}
+int main()
+{
+  int n;
+  scanf("%d", &n);
+  if (n < 0)
+    printf("Not defined\n");
+  else
+    printf("Factorial = %ld\n", fact(n));
+  return 0;
+}`],
+["Find the largest element in an array.",String.raw`#include <stdio.h>
+int main()
+{
+  int a[50], n, i, m;
+  scanf("%d", &n);
+  for (i = 0; i < n; i++)
+    scanf("%d", &a[i]);
+  m = a[0];
+  for (i = 1; i < n; i++)
+    if (a[i] > m)
+      m = a[i];
+  printf("Largest = %d\n", m);
+  return 0;
+}`],
+["Find the smallest element in an array.",String.raw`#include <stdio.h>
+int main()
+{
+  int a[50], n, i, s;
+  scanf("%d", &n);
+  for (i = 0; i < n; i++)
+    scanf("%d", &a[i]);
+  s = a[0];
+  for (i = 1; i < n; i++)
+    if (a[i] < s)
+      s = a[i];
+  printf("Smallest = %d\n", s);
+  return 0;
+}`],
+["Read an M x N matrix and find its transpose.",String.raw`#include <stdio.h>
+int main()
+{
+  int a[10][10], t[10][10], m, n, i, j;
+  scanf("%d %d", &m, &n);
+  for (i = 0; i < m; i++)
+    for (j = 0; j < n; j++)
+      scanf("%d", &a[i][j]);
+  for (i = 0; i < m; i++)
+    for (j = 0; j < n; j++)
+      t[j][i] = a[i][j];
+  for (i = 0; i < n; i++)
+  {
+    for (j = 0; j < m; j++)
+      printf("%d ", t[i][j]);
+    printf("\n");
+  }
+  return 0;
+}`],
+["Count the frequency of a given letter in a string.",String.raw`#include <stdio.h>
+int main()
+{
+  char s[100], c;
+  int i, k = 0;
+  fgets(s, 100, stdin);
+  scanf(" %c", &c);
+  for (i = 0; s[i] != '\0'; i++)
+    if (s[i] == c)
+      k++;
+  printf("Frequency = %d\n", k);
+  return 0;
+}`],
+["Employee record (name, code, salary) using array of structure; display employees with salary greater than 10,000.",String.raw`#include <stdio.h>
+struct employee
+{
+  char name[30];
+  int code;
+  float salary;
+};
+int main()
+{
+  struct employee e[50];
+  int n, i;
+  scanf("%d", &n);
+  for (i = 0; i < n; i++)
+    scanf("%s %d %f", e[i].name, &e[i].code, &e[i].salary);
+  for (i = 0; i < n; i++)
+    if (e[i].salary > 10000)
+      printf("%s %d %.2f\n", e[i].name, e[i].code, e[i].salary);
+  return 0;
+}`],
+["Swap two integers using pointer and using reference, with two different functions.",String.raw`#include <stdio.h>
+void swap1(int *x, int *y)
+{
+  int t;
+  t = *x;
+  *x = *y;
+  *y = t;
+}
+void swap2(int *x, int *y)
+{
+  *x = *x + *y;
+  *y = *x - *y;
+  *x = *x - *y;
+}
+int main()
+{
+  int a, b, p, q;
+  scanf("%d %d", &a, &b);
+  p = a;
+  q = b;
+  swap1(&a, &b);
+  swap2(&p, &q);
+  printf("%d %d\n", a, b);
+  printf("%d %d\n", p, q);
+  return 0;
+}`]
+];
+var g=document.getElementById("g"),q=document.getElementById("q"),p=document.getElementById("p"),c=document.getElementById("c"),cur=null;
+var K=["Positive","Max of 3","Triangle","Char Type","Calculator","Fibonacci","Pattern","Armstrong","Reverse","nCr","Factorial","Array Max","Array Min","Transpose","Frequency","Structure","Swap"];
+D.forEach(function(d,i){
+  var b=document.createElement("button");
+  b.innerHTML=(i+1)+"<i>"+K[i]+"</i>";
+  b.onclick=function(){
+    if(cur)cur.className="";
+    b.className="on";cur=b;
+    q.textContent=(i+1)+". "+d[0];
+    p.textContent=d[1];
+    p.hidden=false;c.style.display="inline-block";c.textContent="Copy";
+  };
+  g.appendChild(b);
+});
+var H=document.documentElement,t=document.getElementById("t"),m="light";
+try{m=localStorage.getItem("th")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}
+function S(){H.setAttribute("data-theme",m);t.textContent=m=="dark"?"\u2600":"\u263E";try{localStorage.setItem("th",m)}catch(e){}}
+t.onclick=function(){m=m=="dark"?"light":"dark";S()};
+S();
+c.onclick=function(){
+  navigator.clipboard.writeText(p.textContent).then(function(){c.textContent="Copied"});
+};
+</script>
+</body>
+</html>
